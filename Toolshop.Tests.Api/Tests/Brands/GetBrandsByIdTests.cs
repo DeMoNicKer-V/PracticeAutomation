@@ -25,7 +25,7 @@ public class GetBrandsByIdTests : ApiTestBase
         //Assert
         Assert.That(secondResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK),
             secondResponse.Describe());
-        Assert.That(secondResponse.Data, Is.Not.Null);
+        Assert.That(secondResponse.Data, Is.Not.Null, secondResponse.ErrorMessage);
 
         var brandById = secondResponse.Data!;
         using (Assert.EnterMultipleScope())
