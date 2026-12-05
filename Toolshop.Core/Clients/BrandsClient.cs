@@ -21,7 +21,7 @@ public class BrandsClient
 
     public Task<RestResponse<Brand>> GetBrandByIdAsync(string id, CancellationToken ct = default)
     {
-        var request = new RestRequest("brands/{id}")
+        var request = new RestRequest("/brands/{id}")
             .AddUrlSegment("id", id);
 
         return _client.ExecuteAsync<Brand>(request, ct);

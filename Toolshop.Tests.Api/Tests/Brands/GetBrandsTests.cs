@@ -6,7 +6,7 @@ namespace Toolshop.Tests.Api.Tests.Brands;
 public class GetBrandsTests : ApiTestBase
 {
     [Test]
-    public async Task GetBrands_FirstPage_ReturnsNonEmptyPage()
+    public async Task GetBrands_FirstPage_ReturnsNonEmptList()
     {
         // Act
         var response = await Api.Brands.GetBrandsAsync();
@@ -20,9 +20,9 @@ public class GetBrandsTests : ApiTestBase
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(brands.First().Id, Is.Not.Null);
-            Assert.That(brands.First().Name, Is.Not.Null);
-            Assert.That(brands.First().Slug, Is.Not.Null);
+            Assert.That(brands.First().Id, Is.Not.Empty);
+            Assert.That(brands.First().Name, Is.Not.Empty);
+            Assert.That(brands.First().Slug, Is.Not.Empty);
         }
     }
 }

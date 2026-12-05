@@ -22,21 +22,16 @@ public class SearchBrandsTests : ApiTestBase
         var secondResponse = await Api.Brands.SearchBrandsByNameAsync(brand.Name);
 
         //Assert
-        Assert.That(firstResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), firstResponse.Describe());
-        Assert.That(firstResponse.Data, Is.Not.Null, firstResponse.ErrorMessage);
+        Assert.That(secondResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), secondResponse.Describe());
+        Assert.That(secondResponse.Data, Is.Not.Null, secondResponse.ErrorMessage);
 
         var brandsByName = secondResponse.Data!;
         Assert.That(brandsByName, Is.Not.Empty);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(brandsByName.First().Name, Is.EqualTo(brand.Name));
-            Assert.That(brandsByName.First().Id, Is.EqualTo(brand.Id));
-            Assert.That(brandsByName.First().Slug, Is.EqualTo(brand.Slug));
-        }
+        Assert.That(brandsByName, Does.Contain(brand));
     }
 
     [Test]
-    public async Task SearchProducts_ByNonExistentName_ReturnsEmptyList()
+    public async Task SearchBrands_ByNonExistentName_ReturnsEmptyList()
     {
         //Arrange 
         var random = TestContext.CurrentContext.Random;
@@ -49,7 +44,7 @@ public class SearchBrandsTests : ApiTestBase
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), response.Describe());
         Assert.That(response.Data, Is.Not.Null, response.ErrorMessage);
 
-        var productsList = response.Data!;
-        Assert.That(productsList, Is.Empty);
+        var brands = response.Data!;
+        Assert.That(brands, Is.Empty);
     }
 }
