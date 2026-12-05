@@ -9,4 +9,7 @@ public record Brand
 
     [JsonPropertyName("name")]
     public required string Name { get; init; }
+
+    [JsonPropertyName("slug")]
+    public required string Slug { get; init; }
 }

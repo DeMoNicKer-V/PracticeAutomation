@@ -20,10 +20,12 @@ public sealed class ToolshopApi : IDisposable
             options,
             configureSerialization: s => s.UseOnlySerializer(() => new SystemTextJsonSerializer()));
         Products = new ProductsClient(_client);
+        Brands = new BrandsClient(_client);
         Auth = new AuthClient(_client);
     }
 
     public ProductsClient Products { get; }
+    public BrandsClient Brands { get; }
     public AuthClient Auth { get; }
 
     public void Dispose()
